@@ -1,0 +1,90 @@
+.layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100Vh;
+}
+
+.outlet {
+    flex-grow: 1;
+}
+
+.topbar {
+    background-color: var(--card-white);
+    margin-bottom: 1em;
+    border-bottom: 1px solid var(--text-muted);
+}
+
+.topbar-block {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 93%;
+    margin-inline: auto;
+}
+
+.main-logo {
+    font-family: 'Pliant';
+    display: flex;
+    align-items: center;
+    gap: 0.2em;
+}
+
+.analytics-logo {
+    color: var(--card-white);
+    background-color: var(--cyan-sec);
+    border-radius: 10%;
+    display: flex;
+    align-items: center;
+}
+
+.home-link {
+    text-decoration: none;
+    color: #000;
+}
+
+
+.navigation ul {
+    list-style: none;
+    margin: 0;
+    display: flex;
+    gap: 3em;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: #000;
+}
+
+.nav-link-active {
+    text-decoration: none;
+    color: var(--cyan-sec);
+}
+
+.footer {
+    background-color: var(--card-white);
+    border-top: 1px solid var(--text-sec);
+}
+
+.footer-block {
+    width: 93%;
+    margin-inline: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    font-family: 'Pliant';
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.footer-copyright {
+    color: var(--cyan-sec);
+    margin-top: 0.3em;
+}
+
+.website-info {
+    display: flex;
+    gap: 3rem;
+}

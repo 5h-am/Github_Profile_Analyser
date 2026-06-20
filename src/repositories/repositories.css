@@ -1,0 +1,119 @@
+.repos-block {
+    width: 93%;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1em;
+    z-index: 0;
+}
+
+.repo-blocks {
+    background-color: var(--card-white);
+    border-radius: 0.8rem;
+    border: 1px solid var(--border);
+    margin-block: 0.7em;
+    padding: 0.5em 1em;
+    transition: all 0.2s ease-in 0.3s;
+
+}
+
+.repo-blocks h3 {
+    font-family: 'Pliant';
+    font-weight: 700;
+    border-bottom: 1px solid var(--cyan-sec);
+    padding-bottom: 0.4em;
+}
+
+.repo-blocks-bottom {
+    display: flex;
+    justify-content: space-between;
+}
+
+.repo-blocks-bottom p {
+    color: var(--success);
+}
+
+.repo-blocks:hover {
+    cursor: pointer;
+    transform: scale(1.035);
+}
+
+.more-info-block {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 0.5em 0.8em;
+    z-index: 2;
+    background-color: var(--text-dark);
+    color: var(--card-white);
+    padding: 2em 1.8em;
+    border-radius: 0.6rem;
+    border: 1px solid var(--border);
+}
+
+
+
+.close-logo {
+    height: 20px;
+    width: 20px;
+    background-color: var(--cyan-sec);
+    position: absolute;
+    bottom: 91%;
+    left: 91%;
+    transition: all 0.2s ease-in 0.3s;
+}
+
+.close-logo:hover {
+    cursor: pointer;
+    background-color: var(--danger);
+}
+
+.more-info-block h3 {
+    font-family: 'Pliant';
+    font-weight: 700;
+    border-bottom: 1px solid var(--cyan-sec);
+    padding-bottom: 0.4em;
+}
+
+.more-info-numbers-info {
+    display: flex;
+    background-color: var(--app-bg);
+    color: var(--text-dark);
+    justify-content: space-around;
+    align-items: baseline;
+    text-align: center;
+    font-weight: 600;
+    border-radius: 0.6rem;
+    border: 1px solid var(--cyan-sec);
+}
+
+.nums {
+    margin-bottom: 0;
+}
+
+.nums-of {
+    margin-top: 0.2em;
+}
+
+.visit-repo-block {
+    width: 40%;
+    margin-inline: auto;
+    background-color: var(--success);
+    border-radius: 0.6rem;
+    padding: 0.4em 0.8em;
+    margin-top: 1.3em;
+    text-align: center;
+    transition: all 0.2s ease-in 0.3s;
+    
+}
+
+.visit-repo-block:hover {
+    opacity: 0.7;
+}
+
+.visit-repo {
+    text-decoration: none;
+    color: var(--card-white);
+}
+

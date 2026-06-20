@@ -1,0 +1,103 @@
+.overview-card {
+    background-color: var(--card-white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    width: 93%;
+    margin-inline: auto;
+    margin-block: auto;
+    padding: 1em 1.5em;
+    align-items: center;
+}
+
+
+
+
+.overview-img-block img {
+    border-radius: 50%;
+    border: 1px solid var(--success);
+}
+
+.overview-info {
+    flex-grow: 1;
+    margin-left: 8%;
+}
+
+
+
+.name {
+    color: var(--cyan);
+    margin-bottom: 0;
+}
+
+.github-link {
+    color: var(--cyan-sec);
+    font-size: 1.2em;
+    font-weight: 400;
+    margin-top: 0.4em;
+}
+
+
+
+.bio {
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.created-at {
+    color: var(--text-dark);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.hireable {
+    text-align: center;
+    background-color: var(--success);
+    color: var(--card-white);
+    width: 30%;
+    margin-inline: auto;
+    border-radius: 2rem;
+    padding: 0.2em 0.4em;
+    margin-bottom: 1em;
+}
+
+.non-hireable {
+    text-align: center;
+    background-color: var(--danger);
+    color: var(--card-white);
+    width: 30%;
+    margin-inline: auto;
+    border-radius: 2rem;
+    padding: 0.2em 0.4em;
+}
+
+.other-info {
+    display: flex;
+    justify-content: space-around;
+    color: var(--text-sec);
+}
+
+.info-numbers {
+    background-color: var(--app-bg);
+    border-radius: 1rem;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.3em 0.8em;
+    margin-top: 1em;
+}
+
+.info-numbers div {
+    text-align: center;
+}
+
+.info-numbers .numbers {
+    font-weight: 800;
+    font-size: 1.3em;
+    margin-bottom: 0;
+}
+
+.info-numbers .numbers-of {
+    margin-top: 0.4em;
+    letter-spacing: 2px;
+}

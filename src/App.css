@@ -1,0 +1,137 @@
+.landing-topbar {
+    border-bottom: 1px solid var(--text-muted);
+}
+
+.landing-main-logo {
+    max-width: 93%;
+    margin-inline: auto;
+    display: flex;
+    gap: 3px;
+    font-family: 'Pliant';
+}
+
+.landing-analytics-logo {
+    align-self: center;
+    color: var(--card-white);
+    background-color: var(--cyan-sec);
+    border-radius: 10%;
+    display: flex;
+    align-items: center;
+    padding: 0.2em;
+}
+
+.landing-middle {
+    max-width: 93%;
+    text-align: center;
+    margin-top: 4em;
+}
+
+.landing-middle h1 {
+    font-family: 'Pliant';
+    font-size: 3em;
+    font-weight: 500;
+    margin-bottom: 0;
+}
+
+.input-box {
+    position: relative;
+}
+
+.username-input {
+    border-radius: 0.4rem;
+    padding-block: 0.8em;
+    padding-inline-start: 3.5em;
+    padding-inline-end: 6.5em;
+    width: 30%;
+    border: 1px solid var(--text-muted);
+}
+
+.person-logo {
+    position: absolute;
+    left: 36%;
+    top: 20%;
+    color: var(--text-muted);
+}
+
+.analyse-btn {
+    position: absolute;
+    right: 35.5%;
+    top: 22%;
+    color: var(--cyan-sec);
+    border: 1px solid var(--border);
+    outline: none;
+    transition: all 0.2s ease-in 0.4s;
+    background-color: var(--card-white);
+    padding-block: 0.2em;
+    z-index: 2;
+}
+
+.analyse-btn:hover {
+    cursor: pointer;
+    background: var(--cyan-sec);
+    color: var(--card-white);
+    outline: none;
+
+}
+
+
+.username-input:focus-visible {
+    outline: none;
+}
+
+.error-404 {
+    background-color: var(--warning);
+    border-radius: 0.3rem;
+    border: none;
+    color: var(--card-white);
+    font-size: 0.8em;
+    width: 10%;
+    padding-block: 0.3em;
+    margin-inline: auto;
+    margin-top: 0.5em;
+    opacity: 0.7;
+}
+
+.languages-box {
+    display: flex;
+    justify-content: space-between;
+    width: 30%;
+    margin-inline: auto;
+    margin-top: 2em;
+}
+
+.languages-box p {
+    background-color: var(--card-white);
+    padding: 0.3em 0.5em;
+    color: var(--text-sec);
+}
+
+
+.landing-bottom {
+    border-top: 1px solid var(--text-muted);
+    margin-top: 2em;
+}
+
+.landing-bottom-content {
+    width: 93%;
+    margin-inline: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.landing-bottom-logo {
+    font-family: 'Pliant';
+    font-weight: 400;
+    font-size: 1em;
+
+}
+
+.copyright-name {
+    color: var(--primary);
+}
+
+.info-routes {
+    display: flex;
+    gap: 2em;
+    color: var(--text-sec);
+}
