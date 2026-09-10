@@ -13,8 +13,8 @@ const Overview = () => {
                 <img src={avatar_url} alt="Profile Picture" />
             </div>
             <div className="overview-info">
-                <h2 className="name">{name}</h2>
-                <a href={html_url} target="_blank" rel="noopener noreferer" className="github-link">@{login}</a>
+                <h2 className="name">{name || login}</h2>
+                <a href={html_url} target="_blank" rel="noopener noreferrer" className="github-link">@{login}</a>
                 <p className="bio">{bio}</p>
                 {created_at && <p className="created-at">{created_at.slice(0,10)}</p>}              
                 {hireable ? <p className="hireable">Available for hire</p> : <p className="non-hireable">Unavailable for hire</p> }

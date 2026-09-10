@@ -1,79 +1,176 @@
 .repos-block {
     width: 93%;
+    max-width: 1200px;
     margin-inline: auto;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 1em;
-    z-index: 0;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.2rem;
+    padding-block: 1rem 2rem;
+}
+
+.repos-empty-state {
+    width: 93%;
+    max-width: 600px;
+    margin-inline: auto;
+    background-color: var(--card-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--text-sec);
+    margin-top: 2rem;
 }
 
 .repo-blocks {
     background-color: var(--card-white);
     border-radius: 0.8rem;
     border: 1px solid var(--border);
-    margin-block: 0.7em;
-    padding: 0.5em 1em;
-    transition: all 0.2s ease-in 0.3s;
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    cursor: pointer;
+}
 
+.repo-blocks:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+    border-color: var(--cyan-sec);
 }
 
 .repo-blocks h3 {
-    font-family: 'Pliant';
+    font-family: 'Pliant', sans-serif;
     font-weight: 700;
-    border-bottom: 1px solid var(--cyan-sec);
-    padding-bottom: 0.4em;
+    font-size: 1.1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-top: 0;
+    margin-bottom: 0.6rem;
+    color: var(--text-dark);
+    word-break: break-word;
+}
+
+.repo-description {
+    color: var(--text-sec);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    flex-grow: 1;
+    margin-bottom: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .repo-blocks-bottom {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 0.6rem;
+    font-size: 0.8rem;
 }
 
-.repo-blocks-bottom p {
+.repo-lang-badge {
     color: var(--success);
+    font-weight: 600;
 }
 
-.repo-blocks:hover {
-    cursor: pointer;
-    transform: scale(1.035);
+.repo-date {
+    color: var(--text-muted);
+}
+
+/* Modal Backdrop and Box */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 1rem;
 }
 
 .more-info-block {
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    padding: 0.5em 0.8em;
-    z-index: 2;
+    position: relative;
     background-color: var(--text-dark);
     color: var(--card-white);
-    padding: 2em 1.8em;
-    border-radius: 0.6rem;
+    padding: 2rem 1.8rem;
+    border-radius: 0.8rem;
     border: 1px solid var(--border);
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    animation: modalFadeIn 0.2s ease-out;
 }
 
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
 
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
 
 .close-logo {
-    height: 20px;
-    width: 20px;
-    background-color: var(--cyan-sec);
-    position: absolute;
-    bottom: 91%;
-    left: 91%;
-    transition: all 0.2s ease-in 0.3s;
+    height: 22px;
+    width: 22px;
+    color: var(--card-white);
+    transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.close-logo:hover {
-    cursor: pointer;
-    background-color: var(--danger);
+.close-btn:hover .close-logo {
+    color: var(--danger);
+    transform: scale(1.15);
 }
 
-.more-info-block h3 {
-    font-family: 'Pliant';
+.more-info-content h3 {
+    font-family: 'Pliant', sans-serif;
     font-weight: 700;
-    border-bottom: 1px solid var(--cyan-sec);
-    padding-bottom: 0.4em;
+    font-size: 1.3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 0.5rem;
+    margin-top: 0;
+    margin-right: 2rem;
+    color: var(--cyan-sec);
+    word-break: break-word;
+}
+
+.more-info-desc {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-block: 0.8rem;
+}
+
+.more-info-dates {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-block: 0.8rem;
+}
+
+.more-info-dates p {
+    margin: 0.3rem 0;
 }
 
 .more-info-numbers-info {
@@ -86,34 +183,53 @@
     font-weight: 600;
     border-radius: 0.6rem;
     border: 1px solid var(--cyan-sec);
+    padding: 0.8rem 0.5rem;
+    margin-block: 1.2rem;
 }
 
 .nums {
-    margin-bottom: 0;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
 }
 
 .nums-of {
-    margin-top: 0.2em;
+    margin-top: 0.2rem;
+    margin-bottom: 0;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    color: var(--text-sec);
 }
 
 .visit-repo-block {
-    width: 40%;
-    margin-inline: auto;
-    background-color: var(--success);
-    border-radius: 0.6rem;
-    padding: 0.4em 0.8em;
-    margin-top: 1.3em;
     text-align: center;
-    transition: all 0.2s ease-in 0.3s;
-    
-}
-
-.visit-repo-block:hover {
-    opacity: 0.7;
+    margin-top: 1.2rem;
 }
 
 .visit-repo {
-    text-decoration: none;
+    display: inline-block;
+    background-color: var(--success);
     color: var(--card-white);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border-radius: 0.5rem;
+    padding: 0.55rem 1.4rem;
+    transition: opacity 0.2s ease;
 }
 
+.visit-repo:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+    .repos-block {
+        grid-template-columns: 1fr;
+    }
+    .more-info-block {
+        padding: 1.5rem 1.2rem;
+    }
+    .more-info-numbers-info {
+        font-size: 0.85rem;
+    }
+}

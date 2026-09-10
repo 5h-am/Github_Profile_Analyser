@@ -1,11 +1,48 @@
+.analysis-page-container {
+    width: 93%;
+    max-width: 1000px;
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding-block: 1rem 3rem;
+}
+
+.analysis-graph {
+    background-color: var(--card-white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.04);
+}
 
 .analysis-graph h2 {
     text-align: center;
-    font-family: 'Pliant';
+    font-family: 'Pliant', sans-serif;
+    color: var(--text-dark);
+    margin-top: 0.2rem;
+    margin-bottom: 1.2rem;
+    font-size: 1.3rem;
 }
 
-.pie-chart-graph {
-    margin-bottom: 5em;
+.chart-wrapper {
+    width: 100%;
+    margin-inline: auto;
 }
 
+.no-data-msg {
+    text-align: center;
+    color: var(--text-sec);
+    padding: 2rem 1rem;
+    margin: 0;
+    font-size: 0.95rem;
+}
 
+@media (max-width: 768px) {
+    .analysis-graph {
+        padding: 1rem 0.6rem;
+    }
+    .analysis-graph h2 {
+        font-size: 1.15rem;
+    }
+}

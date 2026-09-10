@@ -1,0 +1,67 @@
+.error-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 1.5rem;
+}
+
+.error-card {
+  background-color: var(--card-white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem 2rem;
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.error-logo {
+  display: inline-flex;
+  padding: 0.8rem;
+  background-color: var(--warning);
+  color: var(--card-white);
+  border-radius: 50%;
+  margin-bottom: 1rem;
+}
+
+.error-card h2 {
+  font-family: 'Pliant', sans-serif;
+  color: var(--text-dark);
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.error-status-badge {
+  display: inline-block;
+  background-color: var(--highlight);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+}
+
+.error-description {
+  color: var(--text-sec);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.error-home-btn {
+  display: inline-block;
+  background-color: var(--cyan-sec);
+  color: var(--card-white);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.6rem 1.4rem;
+  border-radius: 0.4rem;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.error-home-btn:hover {
+  opacity: 0.85;
+}

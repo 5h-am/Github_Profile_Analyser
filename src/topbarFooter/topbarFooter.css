@@ -1,17 +1,69 @@
 .layout {
     display: flex;
     flex-direction: column;
-    min-height: 100Vh;
+    min-height: 100vh;
+}
+
+.route-loading-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--cyan-sec), var(--primary), var(--cyan-sec));
+    background-size: 200% 100%;
+    animation: loadingBarAnimation 1.5s infinite linear;
+    z-index: 1000;
+}
+
+@keyframes loadingBarAnimation {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
 }
 
 .outlet {
     flex-grow: 1;
+    position: relative;
+    padding-bottom: 2rem;
+}
+
+.outlet-loading {
+    opacity: 0.6;
+    pointer-events: none;
+    transition: opacity 0.2s ease-in-out;
+}
+
+.loading-spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    color: var(--text-sec);
+    gap: 0.8rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+.loading-spinner {
+    width: 36px;
+    height: 36px;
+    border: 3px solid var(--border);
+    border-top: 3px solid var(--cyan-sec);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
 .topbar {
     background-color: var(--card-white);
-    margin-bottom: 1em;
-    border-bottom: 1px solid var(--text-muted);
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-block: 0.8rem;
 }
 
 .topbar-block {
@@ -20,49 +72,71 @@
     align-items: center;
     width: 93%;
     margin-inline: auto;
+    flex-wrap: wrap;
+    gap: 0.8rem;
 }
 
 .main-logo {
-    font-family: 'Pliant';
+    font-family: 'Pliant', sans-serif;
     display: flex;
     align-items: center;
-    gap: 0.2em;
+    gap: 0.4rem;
+}
+
+.main-logo h2 {
+    margin: 0;
+    font-size: 1.4rem;
 }
 
 .analytics-logo {
     color: var(--card-white);
     background-color: var(--cyan-sec);
-    border-radius: 10%;
+    border-radius: 6px;
     display: flex;
     align-items: center;
+    padding: 0.3rem;
 }
 
 .home-link {
     text-decoration: none;
-    color: #000;
+    color: var(--text-dark);
 }
-
 
 .navigation ul {
     list-style: none;
     margin: 0;
+    padding: 0;
     display: flex;
-    gap: 3em;
+    gap: 1.8rem;
+    align-items: center;
+    flex-wrap: wrap;
 }
 
 .nav-link {
     text-decoration: none;
-    color: #000;
+    color: var(--text-sec);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    padding-block: 0.3rem;
+    transition: color 0.2s ease, border-bottom 0.2s ease;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-link:hover {
+    color: var(--text-dark);
 }
 
 .nav-link-active {
-    text-decoration: none;
     color: var(--cyan-sec);
+    border-bottom: 2px solid var(--cyan-sec);
 }
 
 .footer {
     background-color: var(--card-white);
-    border-top: 1px solid var(--text-sec);
+    border-top: 1px solid var(--border);
+    padding-block: 1.2rem;
+    margin-top: auto;
 }
 
 .footer-block {
@@ -71,20 +145,60 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .footer-logo {
-    font-family: 'Pliant';
+    font-family: 'Pliant', sans-serif;
     font-weight: 600;
-    margin-bottom: 0;
+    font-size: 1.1rem;
+    margin: 0;
+    color: var(--text-dark);
 }
 
 .footer-copyright {
-    color: var(--cyan-sec);
-    margin-top: 0.3em;
+    color: var(--text-sec);
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+    margin-bottom: 0;
 }
 
 .website-info {
     display: flex;
-    gap: 3rem;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.website-info a {
+    color: var(--text-sec);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: color 0.2s ease;
+}
+
+.website-info a:hover {
+    color: var(--cyan-sec);
+}
+
+@media (max-width: 768px) {
+    .topbar-block {
+        justify-content: center;
+        text-align: center;
+    }
+    .navigation ul {
+        justify-content: center;
+        gap: 1rem;
+    }
+    .nav-link {
+        font-size: 0.8rem;
+    }
+    .footer-block {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+    .website-info {
+        justify-content: center;
+    }
 }
