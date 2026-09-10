@@ -2,7 +2,7 @@
 
 const githubApi = import.meta.env.VITE_GITHUB_BASIC_API;
 const githubGraphQlApi = import.meta.env.VITE_GITHUB_GRAPHQL_API;
-const accessToken = import.meta.env.VITE_GITHUB_ACCESS_TOKEN || import.meta.env.GITHUB_ACCESS_TOKEN
+const accessToken = import.meta.env.GITHUB_ACCESS_TOKEN || import.meta.env.VITE_GITHUB_ACCESS_TOKEN
 
 const basicInfoLoader = async({ params }) => {
     const userName = params['userName'];
