@@ -112,25 +112,30 @@ Powered by **Recharts**, three interactive charts give you a visual breakdown:
 
 ## Environment Variables
 
-Create a `.env` file at the project root with the following variables:
+Create a `.env` file at the project root with your GitHub token:
 
 ```env
-VITE_GITHUB_BASIC_API=https://api.github.com/users
-VITE_GITHUB_GRAPHQL_API=https://api.github.com/graphql
-VITE_GITHUB_ACCESS_TOKEN=your_github_personal_access_token
+GITHUB_ACCESS_TOKEN=your_github_personal_access_token
 ```
 
-> **Note:** Your GitHub Personal Access Token requires the `read:user` scope to access public user data and contribution stats. You can generate one at [github.com/settings/tokens](https://github.com/settings/tokens).
+> **Note:** Your GitHub Personal Access Token requires the `read:user` and `repo` scopes to access public user data, repositories, and contribution stats. You can generate one at [github.com/settings/tokens](https://github.com/settings/tokens).
+>
+> All GitHub API requests are made server-side via Vercel Serverless Functions located in `/api`. The access token is read securely via `process.env.GITHUB_ACCESS_TOKEN` and is never exposed to the client bundle.
 
 ---
 
 ## Project Structure
 
 ```
+api/                         # Vercel Serverless Functions (server-side GitHub API proxy)
+├── user.js                  # Fetches sanitized user profile
+├── repos.js                 # Fetches sanitized repository list
+└── analytics.js             # Fetches & aggregates contribution and language data
+
 src/
 ├── App.jsx                  # Root component with route definitions
 ├── main.jsx                 # React entry point
-├── loader.js                # Data loaders for React Router routes
+├── loader.js                # Data loaders calling /api endpoints
 ├── landing.jsx              # Landing page (search UI)
 │
 ├── overview/
@@ -179,7 +184,7 @@ This project is deployed on **Vercel**. To deploy your own instance:
 
 1. Push the repository to GitHub
 2. Import the project into [Vercel](https://vercel.com/)
-3. Add the three environment variables in the Vercel project settings
+3. Add `GITHUB_ACCESS_TOKEN` in the Vercel project settings (**Settings** > **Environment Variables**)
 4. Deploy!
 
 ---

@@ -3,8 +3,6 @@ import Person from './assets/person.svg?react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const githubApi = import.meta.env.VITE_GITHUB_BASIC_API;
-
 const Landing = () => {
     const navigate = useNavigate()
 
@@ -19,14 +17,15 @@ const Landing = () => {
     const handleUsernameSearch = async (e) => {
         try {
             e.stopPropagation()
-            let response = await fetch(githubApi +`/${searchTerm}`)   
+            let response = await fetch(`/api/user?username=${encodeURIComponent(searchTerm.trim())}`)   
             if (response.status === 404) {
                 setNotFound(true)
                 setSearchTerm('')
-            } else if (response.status === 200) {
+            } else if (response.ok) {
                 setNotFound(false)
-                navigate(`/${searchTerm}`)
-
+                navigate(`/${encodeURIComponent(searchTerm.trim())}`)
+            } else {
+                setNotFound(true)
             }
         } catch (err) {
             console.log('Error : ' + err)

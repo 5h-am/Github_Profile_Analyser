@@ -6,7 +6,7 @@ import Close from './../assets/close.svg?react'
 
 const Repos = () => {
     const data = useLoaderData()
-    const reposList = data['data']['user']['repositories']['nodes']
+    const reposList = data?.repositories || data?.data?.user?.repositories?.nodes || []
     const [repoInfo,setRepoInfo] = useState({info : {}})
     const [showMoreInfo, setShowMoreInfo] = useState(false)
 
