@@ -49,7 +49,7 @@ const Landing = () => {
     };
 
     return (
-        <>
+        <div className="landing-page">
             <LandingTopbar />
             <LandingMiddle
                 handleSearchTerm={handleSearchTerm}
@@ -59,7 +59,7 @@ const Landing = () => {
                 isSearching={isSearching}
             />
             <LandingBottom />
-        </>
+        </div>
     );
 };
 

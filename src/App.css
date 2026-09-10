@@ -27,12 +27,24 @@
     padding: 0.3rem;
 }
 
+.landing-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
 .landing-middle {
     max-width: 93%;
+    width: 100%;
     margin-inline: auto;
     text-align: center;
-    margin-top: 4rem;
-    margin-bottom: 4rem;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 .landing-middle h1 {
